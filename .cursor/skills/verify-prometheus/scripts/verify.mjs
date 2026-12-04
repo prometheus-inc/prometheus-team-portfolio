@@ -178,9 +178,9 @@ async function faq() {
 async function team() {
   const heading = page.getByRole("heading", { name: "Meet the team behind Prometheus" });
   await heading.scrollIntoViewIfNeeded();
-  await expect(page.getByRole("list", { name: "Prometheus team" }).getByRole("listitem")).toHaveCount(3);
+  await expect(page.getByRole("list", { name: "Prometheus team" }).getByRole("listitem")).toHaveCount(2);
   await expect(heading).toBeInViewport();
-  await capture("Scroll to three team profiles");
+  await capture("Scroll to two team profiles");
 }
 
 async function work() {

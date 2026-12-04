@@ -2,5 +2,4 @@
 export const teamMembers = [
   { id: "paul", name: "Paul Escobia", role: "Lead/Product", portrait: "/team/paul-escobia.png" },
   { id: "philip", name: "Philip Martinez", role: "Executive/Developer", portrait: "/team/philip-martinez.webp" },
-  { id: "rex", name: "Rex Oliver Jumawid", role: "DevOps", portrait: "/team/rex-oliver-jumawid.png" },
 ] as const;

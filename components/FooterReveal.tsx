@@ -33,6 +33,18 @@ export default function FooterReveal({ children }: { children: ReactNode }) {
       if (window.dispatchEvent(request)) window.scrollTo({ top, behavior: "instant" });
       schedule();
     }
+    function scrollToFooter(event: MouseEvent) {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target instanceof Element ? event.target.closest('a[href="#contacts"]') : null;
+      if (!link || !(main instanceof HTMLElement)) return;
+      // Contact CTAs reveal the sticky footer by scrolling to the page bottom;
+      // the footer's pinned rectangle cannot serve as an anchor target.
+      event.preventDefault();
+      event.stopPropagation();
+      const top = window.scrollY + main.getBoundingClientRect().bottom;
+      const request = new window.CustomEvent("prometheus:scroll-to", { detail: { top, behavior: "smooth" }, cancelable: true });
+      if (window.dispatchEvent(request)) window.scrollTo({ top, behavior: media.matches ? "instant" : "smooth" });
+    }
     const resize = new ResizeObserver(schedule);
     resize.observe(root);
     resize.observe(main);
@@ -41,6 +53,7 @@ export default function FooterReveal({ children }: { children: ReactNode }) {
     window.addEventListener("resize", schedule);
     media.addEventListener("change", schedule);
     root.addEventListener("focusin", revealFocusedLink);
+    document.addEventListener("click", scrollToFooter);
     return () => {
       if (frame !== undefined) cancelAnimationFrame(frame);
       resize.disconnect();
@@ -48,6 +61,7 @@ export default function FooterReveal({ children }: { children: ReactNode }) {
       window.removeEventListener("resize", schedule);
       media.removeEventListener("change", schedule);
       root.removeEventListener("focusin", revealFocusedLink);
+      document.removeEventListener("click", scrollToFooter);
     };
   }, []);
 
