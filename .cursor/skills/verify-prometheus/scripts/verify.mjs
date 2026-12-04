@@ -49,26 +49,27 @@ async function clients() {
   const row = page.locator(".prometheus-partners");
   await row.scrollIntoViewIfNeeded();
   await expect(page.getByText("Clients we're working with", { exact: true })).toBeVisible();
-  await expect(row.getByRole("img")).toHaveCount(3);
-  const logo = row.getByRole("img", { name: "ABG Studios", exact: true });
+  await expect(row.getByRole("img")).toHaveCount(2);
+  await expect(row.getByRole("img", { name: "ABG Studios", exact: true })).toHaveCount(0);
+  const logo = row.getByRole("img", { name: "Piercing Corner", exact: true });
   const neutral = logo.locator(".prometheus-partner-neutral");
   const color = logo.locator(".prometheus-partner-color");
   for (const image of await row.locator("img").all()) {
     await expect.poll(() => image.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
   }
   await expect(neutral).toHaveCSS("opacity", "1");
-  await capture("Three client logos with centered cream ABG Studios portrait");
+  await capture("Two client logos in neutral state");
   await logo.hover();
   await expect(neutral).toHaveCSS("opacity", "0");
   await expect(color).toHaveCSS("clip-path", "circle(75% at 50% 50%)");
-  await capture("Hover reveals metallic ABG Studios artwork");
+  await capture("Hover reveals Piercing Corner color artwork");
   await page.mouse.move(0, 0);
   await expect(neutral).toHaveCSS("opacity", "1");
-  await row.getByRole("img", { name: "Piercing Corner", exact: true }).focus();
+  await row.getByRole("img", { name: "Furniture Odyssey", exact: true }).focus();
   await page.keyboard.press("Tab");
   await expect(logo).toBeFocused();
   await expect(neutral).toHaveCSS("opacity", "0");
-  await capture("Keyboard focus reveals metallic ABG Studios artwork");
+  await capture("Keyboard focus reveals Piercing Corner color artwork");
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
 }
 

@@ -4,7 +4,7 @@ The portfolio is served at `/`; `/prometheus` permanently redirects there. Start
 
 | Feature | Helper journey | Coverage |
 | --- | --- | --- |
-| [Client logos](clients.md) | `clients` | Three logos, current heading, ABG Studios hover and keyboard reveal, image loading and viewport overflow |
+| [Client logos](clients.md) | `clients` | Two logos, current heading, Piercing Corner hover and keyboard reveal, image loading and viewport overflow |
 | [Navigation and services](navigation-services.md) | `navigation` | Desktop Services link; mobile menu, Escape, services submenu; Landing Pages disclosure |
 | [Cases and concept gallery](work-showcase.md) | `work` | Furniture Odyssey case, keyboard concept selection, Enter preview, Escape dismissal |
 | [Pricing](pricing.md) | `pricing` | Personal/Student/Business offers, keyboard selection, terms, maintenance and calendar destinations |
